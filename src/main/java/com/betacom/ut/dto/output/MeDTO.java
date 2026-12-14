@@ -12,5 +12,5 @@ public class MeDTO {
 	private String userName;
 	private String role;
 	private Boolean mailValidate;
-	//private Integer carelloSize;
+	private Integer carelloSize;
 }

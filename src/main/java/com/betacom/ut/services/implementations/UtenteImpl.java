@@ -10,6 +10,7 @@ import com.betacom.ut.dto.input.ChangePwdReq;
 import com.betacom.ut.dto.input.LoginReq;
 import com.betacom.ut.dto.input.UtenteFilterReq;
 import com.betacom.ut.dto.input.UtenteReq;
+import com.betacom.ut.dto.output.CarelloInfosDTO;
 import com.betacom.ut.dto.output.MeDTO;
 import com.betacom.ut.dto.output.UtenteDTO;
 import com.betacom.ut.enums.Roles;
@@ -17,6 +18,7 @@ import com.betacom.ut.exceptions.AcademyException;
 import com.betacom.ut.mappers.UtenteMapper;
 import com.betacom.ut.models.Utente;
 import com.betacom.ut.repositories.IUtenteRepository;
+import com.betacom.ut.rest.CarelloClient;
 import com.betacom.ut.services.interfaces.IUtenteServices;
 import com.betacom.ut.services.specifications.UtenteSpecification;
 
@@ -31,7 +33,7 @@ public class UtenteImpl implements IUtenteServices{
 
 	private final IUtenteRepository utR;
 	private final PasswordEncoder encoder;
-	
+	private final CarelloClient carCli;
 	
 	@Transactional
 	@Override
@@ -87,13 +89,13 @@ public class UtenteImpl implements IUtenteServices{
 		log.debug("login {}", id);
 		Utente ut = utR.findById(id)
 				.orElseThrow(() -> new AcademyException("user_invalid_pwd"));
-
+		CarelloInfosDTO infos = carCli.getCarelloInfos();
 		return MeDTO.builder()
 				.id(ut.getId())
 				.userName(ut.getUserName())
 				.role(ut.getRole().toString())
 				.mailValidate(ut.getValidate())
-				//.carelloSize(ut.getCarello() == null ? 0 : ut.getCarello().getRigaCarello().size())
+				.carelloSize(infos.getSize())
 				.build();
 	}
 

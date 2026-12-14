@@ -65,7 +65,7 @@ public class JwtService {
                 .subject(utente.getUserName())
                 .claim("userId", utente.getId())
                 .claim("role", utente.getRole().name())
-                .claim("type", "access")     // per fare la fiffernza fre access token e refresh token
+                .claim("type", "access")     // per fare la differenza fra access token e refresh token
                 .build();
 
         JwsHeader header = JwsHeader
