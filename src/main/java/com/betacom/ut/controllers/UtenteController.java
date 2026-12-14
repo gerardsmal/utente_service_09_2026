@@ -105,7 +105,7 @@ public class UtenteController {
 	}
 	
 	
-	@GetMapping("/me")
+	@GetMapping("/public/me")
 	public ResponseEntity<Object> me( @AuthenticationPrincipal(expression = "claims['userId']") Long id)throws Exception {
 	    log.debug("User ID: {}", id);
 

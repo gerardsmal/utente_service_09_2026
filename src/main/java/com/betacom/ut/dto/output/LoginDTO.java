@@ -12,8 +12,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class LoginDTO {
-	
-	private Integer id; 
-	private Roles   role;
 	private String  accessToken;
+	private String tokenType;
 }

@@ -42,9 +42,8 @@ public class AuthImpl implements IAuthServices{
 
 
         LoginDTO dto = LoginDTO.builder()
-        		.id(utente.getId())
-        		.role(utente.getRole())
         		.accessToken(token)
+        		.tokenType("access")
         		.build();
         
         String refreshToken = jwtService.generateRefreshToken(utente);
@@ -72,9 +71,8 @@ public class AuthImpl implements IAuthServices{
         String token = jwtService.generateToken(utente);
 
         return LoginDTO.builder()
-                .id(utente.getId())
-                .role(utente.getRole())
                 .accessToken(token)
+                .tokenType("access")
                 .build();
     }
 }
