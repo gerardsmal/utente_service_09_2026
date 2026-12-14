@@ -14,6 +14,6 @@ import lombok.Setter;
 public class LoginDTO {
 	
 	private Integer id; 
-	private String userName;
-	private Roles role;
+	private Roles   role;
+	private String  accessToken;
 }

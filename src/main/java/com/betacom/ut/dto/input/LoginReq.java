@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class LoginReq {
-
+	
     @NotBlank(message = "Username obbligatorio")
     private String userName;
 

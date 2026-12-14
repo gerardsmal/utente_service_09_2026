@@ -10,7 +10,7 @@ import lombok.ToString;
 @Setter
 @ToString
 public class UtenteReq {
-
+	
 	@NotNull (groups = {ValidationGroups.Create.class} , message ="user_incomplete")
 	private String userName;
 
