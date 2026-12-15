@@ -3,11 +3,13 @@ package com.betacom.ut.services.implementations;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.betacom.ut.dto.input.ChangePwdReq;
 import com.betacom.ut.dto.input.LoginReq;
+import com.betacom.ut.dto.input.MailReq;
 import com.betacom.ut.dto.input.UtenteFilterReq;
 import com.betacom.ut.dto.input.UtenteReq;
 import com.betacom.ut.dto.output.CarelloInfosDTO;
@@ -19,6 +21,7 @@ import com.betacom.ut.mappers.UtenteMapper;
 import com.betacom.ut.models.Utente;
 import com.betacom.ut.repositories.IUtenteRepository;
 import com.betacom.ut.rest.CarelloClient;
+import com.betacom.ut.rest.UtilitiesClient;
 import com.betacom.ut.services.interfaces.IUtenteServices;
 import com.betacom.ut.services.specifications.UtenteSpecification;
 
@@ -34,6 +37,10 @@ public class UtenteImpl implements IUtenteServices{
 	private final IUtenteRepository utR;
 	private final PasswordEncoder encoder;
 	private final CarelloClient carCli;
+	private final UtilitiesClient utilC;
+	
+	@Value("${mail.validation}")
+	private String validationURL;
 	
 	@Transactional
 	@Override
@@ -60,6 +67,7 @@ public class UtenteImpl implements IUtenteServices{
 
 		acc.setSesso(req.getSesso());
 		acc.setValidate(false);
+		sendMailValidation(acc);
 		utR.save(acc);
 
 
@@ -132,8 +140,8 @@ public class UtenteImpl implements IUtenteServices{
 			ut.setSesso(req.getSesso());
 		
 		utR.save(ut);
-//		if (isMailChanged)
-//			sendMailValidation(ut);
+		if (isMailChanged)
+			sendMailValidation(ut);
 	}
 
 
@@ -173,16 +181,21 @@ public class UtenteImpl implements IUtenteServices{
 
 
 	@Override
-	public void sendValidation(String userName) throws Exception {
-		// TODO Auto-generated method stub
-		
+	public void sendValidation(Integer utenteID) throws Exception {
+		log.debug("sendValidation: {}", utenteID);
+		Utente ut = utR.findById(utenteID)
+				.orElseThrow(() -> new AcademyException("user_ntfnd"));
+		sendMailValidation(ut);
 	}
 
 
 	@Override
-	public void emailValidate(String userName) throws Exception {
-		// TODO Auto-generated method stub
-		
+	public void emailValidate(Integer Utenteid) throws Exception {
+	log.debug("emailValidate {}", Utenteid);	
+		Utente ut = utR.findById(Utenteid)
+				.orElseThrow(() -> new AcademyException("user_ntfnd"));	
+		ut.setValidate(true);
+		utR.save(ut);
 	}
 
 
@@ -209,5 +222,23 @@ public class UtenteImpl implements IUtenteServices{
 		return UtenteMapper.utenteToDTO(u);
 	}
 
-	
+	private void sendMailValidation(Utente acc) throws Exception{
+		StringBuilder body = new StringBuilder();
+		body.append("<h2>Vendita Veicoli</h2><br><br>");
+		body.append("Buongiorno ");
+		body.append(acc.getNome());
+		body.append("<br><br>");
+		body.append("<br>Per validare tuo mail va sull'URL");
+		body.append("<br><a>"+ validationURL  + acc.getId() + "</a><br>");
+		body.append("<br><br>Il team Vendita Veicoli <br><br>");
+		
+		MailReq req = MailReq.builder()
+				.to(acc.getEmail())
+				.oggetto("Validazione email")
+				.body(body.toString())
+				.build();
+
+		utilC.sendMail(req);
+	}
+
 }

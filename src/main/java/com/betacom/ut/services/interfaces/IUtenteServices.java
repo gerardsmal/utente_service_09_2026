@@ -12,8 +12,8 @@ public interface IUtenteServices {
 	void update(Integer id,UtenteReq req) throws Exception;
 	void delete(Integer id) throws Exception;
 	void changePwd(Integer id, ChangePwdReq req) throws Exception;
-	void sendValidation(String userName) throws Exception;
-	void emailValidate(String userName) throws Exception;
+	void sendValidation(Integer utenteID) throws Exception;
+	void emailValidate(Integer utenteID) throws Exception;
 	void sendResetPssword(String userName) throws Exception;
 	void resetPssword(ChangePwdReq req) throws Exception;
 	

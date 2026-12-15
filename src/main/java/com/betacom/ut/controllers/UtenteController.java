@@ -104,8 +104,28 @@ public class UtenteController {
 		return ResponseEntity.ok(r);	
 	}
 	
+	@GetMapping("/user/sendValidation")
+	public ResponseEntity<ResponseDTO> sendValidation (
+			@AuthenticationPrincipal(expression = "claims['userId']") Long id) throws Exception{
+		ResponseDTO r = new ResponseDTO();
+		
+		utS.sendValidation(id.intValue());
+		r.setMsg(msgS.get("rest_updated"));
+		return ResponseEntity.ok(r);	
+	}
 	
-	@GetMapping("/public/me")
+	@GetMapping("/public/emailValidate")
+	public ResponseEntity<ResponseDTO> emailValidate (
+			@RequestParam Integer id) throws Exception{
+		ResponseDTO r = new ResponseDTO();
+		
+		utS.emailValidate(id);
+		r.setMsg(msgS.get("rest_updated"));
+		return ResponseEntity.ok(r);	
+	}
+
+	
+	@GetMapping("/user/me")
 	public ResponseEntity<Object> me( @AuthenticationPrincipal(expression = "claims['userId']") Long id)throws Exception {
 	    log.debug("User ID: {}", id);
 
