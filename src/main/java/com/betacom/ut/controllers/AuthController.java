@@ -62,7 +62,7 @@ public class AuthController {
     }
     
     @SecurityRequirements
-    @PostMapping("/public/logout")
+    @PostMapping("/user/logout")
     public ResponseEntity<Void> logout() {
 
     	   return ResponseEntity.noContent()
